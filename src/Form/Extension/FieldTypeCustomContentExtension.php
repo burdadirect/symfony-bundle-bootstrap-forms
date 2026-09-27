@@ -25,17 +25,11 @@ class FieldTypeCustomContentExtension extends AbstractTypeExtension
         }
     }
 
-    /**
-     * Add the custom_content option
-     */
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefined(['custom_content']);
     }
 
-    /**
-     * @return array
-     */
     public static function getExtendedTypes(): iterable
     {
         return [FormType::class];

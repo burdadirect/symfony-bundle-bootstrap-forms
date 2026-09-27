@@ -11,8 +11,7 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 
 class FieldTypeCardExtension extends AbstractTypeExtension
 {
-    /** @var array */
-    private $keys = [
+    private array $keys = [
       'card'             => false,
       'card_attr'        => [],
       'card_header_attr' => [],
@@ -35,17 +34,11 @@ class FieldTypeCardExtension extends AbstractTypeExtension
         }
     }
 
-    /**
-     * Add the help option
-     */
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefined(array_keys($this->keys));
     }
 
-    /**
-     * @return array
-     */
     public static function getExtendedTypes(): iterable
     {
         return [FormType::class];

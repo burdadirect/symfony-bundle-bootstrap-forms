@@ -21,17 +21,11 @@ class FieldTypeRawChoiceLabelExtension extends AbstractTypeExtension
         $view->vars['choice_label_html'] = (bool) ($options['choice_label_html'] ?? false);
     }
 
-    /**
-     * Add the help option
-     */
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefined(['choice_label_html']);
     }
 
-    /**
-     * @return array
-     */
     public static function getExtendedTypes(): iterable
     {
         return [FormType::class];

@@ -164,9 +164,18 @@
   {% set attributes = attributes(attr) %}
   {% set classes = attributes.classes %}
 
+  {% if (suggestions is defined) and (suggestions is iterable) %}
+    {% set datalist_id = id ~ '_datalist' %}
+    <datalist id="{{ datalist_id }}">
+      {% for suggestion in suggestions %}
+        <option value="{{ suggestion }}"></option>
+      {% endfor %}
+    </datalist>
+  {% endif %}
+
   {% if 'hbm_content' not in block_prefixes %}
     {% if 'hidden' not in block_prefixes %}<span class="input-group">{% endif %}
-    <input type="{{ type }}" {{ block('widget_attributes') }} {% if value is not empty %}value="{{ value }}" {% endif %}/>
+    <input type="{{ type }}" {% if datalist_id is defined %}list="{{ datalist_id }}"{% endif %} {{ block('widget_attributes') }} {% if value is not empty %}value="{{ value }}" {% endif %}/>
 
     {%- if 'read_only' in attr|keys %}
       <span class="input-group-append"><span class="input-group-text"><i class="fa fa-fw fa-ban"></i></span></span>

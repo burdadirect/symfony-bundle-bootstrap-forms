@@ -11,8 +11,7 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 
 class FieldTypeListExtension extends AbstractTypeExtension
 {
-    /** @var array */
-    private $keys = [
+    private array $keys = [
       'li_attr'       => [],
       'li_items_attr' => [],
     ];
@@ -31,17 +30,11 @@ class FieldTypeListExtension extends AbstractTypeExtension
         }
     }
 
-    /**
-     * Add the help option
-     */
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefined(array_keys($this->keys));
     }
 
-    /**
-     * @return array
-     */
     public static function getExtendedTypes(): iterable
     {
         return [ChoiceType::class];

@@ -371,6 +371,8 @@
 {%- block widget_attributes -%}
   {% if 'choice' in block_prefixes and expanded == false %}
     {% set attr = attributes(attr).class('custom-select').toArray %}
+  {% elseif 'hbm_content_plain' in block_prefixes %}
+    {% set attr = attributes(attr).toArray %}
   {% elseif 'checkbox' not in block_prefixes %}
     {% set attr = attributes(attr).class('form-control').toArray %}
   {% endif %}
